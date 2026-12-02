@@ -1,8 +1,9 @@
 name: Publish TRI CLASH web playtest
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: [playtest-build.txt]
   workflow_dispatch:
     inputs:
       tag:
@@ -25,8 +26,11 @@ jobs:
       - name: Download and verify the Godot Web export
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          RELEASE_TAG: ${{ inputs.tag }}
         run: |
+          if [[ -z "$RELEASE_TAG" ]]; then
+            RELEASE_TAG=$(gh api "repos/$GITHUB_REPOSITORY/contents/playtest-build.txt?ref=$GITHUB_SHA" --header 'Accept: application/vnd.github.raw+json')
+          fi
           gh release download --repo "$GITHUB_REPOSITORY" --pattern tri-clash-web.zip --dir "$RUNNER_TEMP" -- "$RELEASE_TAG"
           unzip -q "$RUNNER_TEMP/tri-clash-web.zip" -d site
           for file in index.html index.js index.wasm index.pck index.audio.worklet.js index.audio.position.worklet.js; do
