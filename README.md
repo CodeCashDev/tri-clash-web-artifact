@@ -4,6 +4,10 @@
 
 Godotで作った縦画面のカードバトルです。WebGL 2.0に対応したブラウザで遊べます。初回はゲームデータの読み込みに時間がかかります。デッキ・所持カード・設定はプレイしたブラウザに保存されます。
 
+## Pagesの初回設定
+
+[Settings → Pages](https://github.com/CodeCashDev/tri-clash-web-artifact/settings/pages) で **Build and deployment → Source → GitHub Actions** を選びます。すでにZIP付きのリリースがある場合は **Publish TRI CLASH web playtest** を最新のリリースタグで実行します。
+
 ## 配布版の更新
 
 1. [ゲーム本体](https://github.com/CodeCashDev/tri-clash)のGodotプロジェクトから、`Web` プリセットで新規フォルダに `index.html` としてリリースを書き出します。
