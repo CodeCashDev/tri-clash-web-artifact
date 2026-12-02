@@ -1,0 +1,13 @@
+# TRI CLASH Webプレイテスト
+
+[ブラウザで遊ぶ](https://codecashdev.github.io/tri-clash-web-artifact/)
+
+Godotで作った縦画面のカードバトルです。WebGL 2.0に対応したブラウザで遊べます。初回はゲームデータの読み込みに時間がかかります。デッキ・所持カード・設定はプレイしたブラウザに保存されます。
+
+## 配布版の更新
+
+1. [ゲーム本体](https://github.com/CodeCashDev/tri-clash)のGodotプロジェクトから、`Web` プリセットで新規フォルダに `index.html` としてリリースを書き出します。
+2. 書き出されたファイル一式を `tri-clash-web.zip` にまとめます。展開先の直下に `index.html`、`index.js`、`index.wasm`、`index.pck` と音声用のJavaScriptが来るようにします。
+3. このリポジトリで `web-` から始まる新しいタグのリリースを作り、ZIPを添付して公開します。
+
+GitHub Actionsが公開リリースのZIPを展開し、同じURLへ配布します。既存のリリースを再配布する場合は、Actionsの **Publish TRI CLASH web playtest** を開いてタグを指定します。
