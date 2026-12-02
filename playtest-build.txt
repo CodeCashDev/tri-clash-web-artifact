@@ -1,1 +1,1 @@
-web-20261202-godot-4-8-rc1
+web-20261202-janken-crests
