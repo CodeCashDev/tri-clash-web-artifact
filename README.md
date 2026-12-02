@@ -15,3 +15,5 @@ Godotで作った縦画面のカードバトルです。WebGL 2.0に対応した
 3. このリポジトリで `web-` から始まる新しいタグのリリースを作り、ZIPを添付して公開します。
 
 GitHub Actionsが公開リリースのZIPを展開し、同じURLへ配布します。既存のリリースを再配布する場合は、Actionsの **Publish TRI CLASH web playtest** を開いてタグを指定します。
+
+ローカルの配布用ZIPは `build/tri-clash-web.zip` に置きます。
