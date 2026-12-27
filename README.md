@@ -1,20 +1,16 @@
-# TRI CLASH Webプレイテスト
+# こむぎの箱庭 ｜ Webプレイテスト
 
-[ブラウザで遊ぶ](https://codecashdev.github.io/tri-clash-web-artifact/)
+[ブラウザで庭をひらく](https://codecashdev.github.io/tri-clash-web-artifact/)
 
-Godotで作った縦画面のカードバトルです。WebGL 2.0に対応したブラウザで遊べます。初回はゲームデータの読み込みに時間がかかります。デッキ・所持カード・設定はプレイしたブラウザに保存されます。
+木箱の中のマスコットと暮らす、縦画面の育成ゲームです。庭の子をタップして、お世話してみてください。右上の「…」から遊び方を見たり、音を切り替えたりできます。
 
-## Pagesの初回設定
+WebGL 2に対応したブラウザでご利用ください。初回はゲームデータを読み込みます。庭は遊んだブラウザに自動保存されます。TRI CLASHの記録とは別に保存します。
 
-[Settings → Pages](https://github.com/CodeCashDev/tri-clash-web-artifact/settings/pages) で **Build and deployment → Source → GitHub Actions** を選びます。公開ワークフローは `main` から実行します。
+## 配布のしくみ
 
-## 配布版の更新
+ここは検証用の共通配布先です。GitHub Pagesの公開元は **GitHub Actions** です。`main` の `playtest-build.txt` を更新すると **Publish Godot web playtest** が指定された版を検証して公開します。アプリ本体の開発プロジェクトや署名情報は含みません。
 
-1. [ゲーム本体](https://github.com/CodeCashDev/tri-clash)のGodotプロジェクトから、`Web` プリセットで新規フォルダに `index.html` としてリリースを書き出します。
-2. 書き出されたファイル一式を `tri-clash-web.zip` にまとめます。展開先の直下に `index.html`、`index.js`、`index.wasm`、`index.pck` と音声用のJavaScriptが来るようにします。
-3. このリポジトリで `web-` から始まる新しいタグのリリースを作り、ZIPを添付して公開します。
-4. `playtest-build.txt` に公開するリリースタグを1行で記入し、`main` に反映します。
+- 箱庭は `web-hakoniwa-YYYYMMDD-<ZIPのSHA-256>` というGitタグを使います。タグが指すコミットの直下には `tri-clash-web.zip` が1つだけあります。ワークフローはダイジェストを照合し、版ごとに異なるパスに展開します。
+- [TRI CLASH](https://github.com/CodeCashDev/tri-clash) は従来どおりGitHub Releaseの `tri-clash-web.zip` を使います。配布用ZIPの直下に `index.html`、`index.js`、`index.wasm`、`index.pck` と音声用のJavaScriptを含めてください。
 
-GitHub Actionsが指定したリリースのZIPを展開し、同じURLへ配布します。既存のリリースを再配布する場合は、Actionsの **Publish TRI CLASH web playtest** でブランチ `main` とタグを指定します。
-
-ローカルの配布用ZIPは `build/tri-clash-web.zip` に置きます。
+直前のTRI CLASHは [web-20261222-ed63d34](https://github.com/CodeCashDev/tri-clash-web-artifact/releases/tag/web-20261222-ed63d34) です。このリリースタグを `playtest-build.txt` に戻すと再配布できます。任意の版の一時的な再配布にはActionsでブランチ `main` と対象タグを指定します。
